@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float delayedHpDelay = 0.5f;
     private float delayedHpTimer;
     [SerializeField] private Slider PlayerHpBar;
+    private bool isDelayedHpReducing = false;
 
     public void ShowGameOver(string text)
     {
@@ -59,14 +60,23 @@ public class UIManager : MonoBehaviour
     {
         if (BossDelayedHpBar.value > BossHpBar.value)
         {
-            delayedHpTimer += Time.deltaTime;
-            if (delayedHpTimer >= delayedHpDelay)
+            if (!isDelayedHpReducing)
+            {
+                delayedHpTimer += Time.deltaTime;
+                isDelayedHpReducing = delayedHpTimer >= delayedHpDelay;
+
+            }
+            if (isDelayedHpReducing)
             {
                 BossDelayedHpBar.value = Mathf.MoveTowards(BossDelayedHpBar.value, BossHpBar.value, delayedHpSpeed * Time.deltaTime);
             }
+            
         }
         else
+        {
             delayedHpTimer = 0;
+            isDelayedHpReducing = false;
+        }
     }
     private void OnDestroy()
     {

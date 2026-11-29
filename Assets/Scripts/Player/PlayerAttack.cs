@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    private PlayerHealth playerHealth;
+    private PlayerAttackEffect playerAttackEffect;
+
     // 조준 컴포넌트
     private PlayerAim playerAim;
 
@@ -18,7 +21,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void Awake()
     {
+        playerHealth = GetComponent<PlayerHealth>();
         playerAim = GetComponent<PlayerAim>();
+        playerAttackEffect = GetComponent<PlayerAttackEffect>();
         if (playerAim == null)
         {
             Debug.LogError("PlayerAim 컴포넌트를 찾을 수 없습니다.");
@@ -28,6 +33,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (playerHealth.IsDead) return;
         // 공격 위치 갱신
         attackPosition = (Vector2)transform.position + playerAim.AimDirection * attackDistance;
         // 좌클릭 입력 확인
@@ -40,6 +46,7 @@ public class PlayerAttack : MonoBehaviour
         // 쿨다운 확인
         if (Time.time < nextAttackTime) return;
         nextAttackTime = Time.time + attackCooldown;
+        playerAttackEffect.PlayEffect(playerAim.AimDirection);
         // 공격 판정 실행
         Collider2D[] hitBosses = Physics2D.OverlapCircleAll(attackPosition, attackRadius);
         foreach (Collider2D obj in hitBosses) {

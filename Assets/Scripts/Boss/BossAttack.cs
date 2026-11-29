@@ -141,16 +141,13 @@ public class BossAttack : MonoBehaviour
             case AttackPattern.Charge:
                 attackDirection = (player.position - transform.position).normalized;
                 ShowChargeIndicator();
-                Debug.Log("보스가 돌진 공격을 예고합니다.");
                 break;
             case AttackPattern.Shockwave:
                 ShowShockwaveIndicator();
-                Debug.Log("보스가 충격파 공격을 예고합니다.");
                 break;
             case AttackPattern.FanSweep:
                 attackDirection = (player.position - transform.position).normalized;
                 ShowFanSweepIndicator();
-                Debug.Log("보스가 부채꼴 공격을 예고합니다.");
                 break;
             default:
                 Debug.LogWarning("알 수 없는 공격 패턴입니다.");
@@ -172,7 +169,11 @@ public class BossAttack : MonoBehaviour
         bool isWallHit;
         moveDistance = CheckWallCollision(moveDistance, out isWallHit);
         CheckPlayerHit(moveDistance);
-        if (isWallHit) EndCharge();
+        if (isWallHit)
+        {
+            EndCharge();
+            return;
+        }
         rb.MovePosition(rb.position + attackDirection * moveDistance);
 
     }
@@ -237,7 +238,6 @@ public class BossAttack : MonoBehaviour
     private void ShockwaveAttack()
     {
         // 충격파 공격
-        Debug.Log("보스가 충격파 공격을 실행합니다.");
         HideShockwaveIndicator();
         Collider2D collider = Physics2D.OverlapCircle(transform.position, shockwaveRadius, playerLayer);
         if (collider != null)
@@ -266,7 +266,6 @@ public class BossAttack : MonoBehaviour
     private void FanSweepAttack()
     {
         // 부채꼴 공격
-        Debug.Log("보스가 부채꼴 공격을 실행합니다.");
         Collider2D collider = Physics2D.OverlapCircle(transform.position, fanSweepRadius, playerLayer); 
         Vector2 directionToPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
         float angleToPlayer = Vector2.Angle(attackDirection, directionToPlayer);

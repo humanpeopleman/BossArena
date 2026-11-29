@@ -66,6 +66,7 @@ public class BossController : MonoBehaviour
         stateTimer += Time.deltaTime;
         if (currentState != BossState.Dead && bossHealth.CurrentHealth <= 0)
         {
+            bossAttack.CancelAttack();
             ChangeState(BossState.Dead);
             return;
         }

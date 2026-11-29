@@ -18,7 +18,6 @@ public class GameManager : MonoBehaviour
     {
         if (currentState != GameState.Playing) return;
         currentState = result;
-        Debug.Log("엔드게임");
         Time.timeScale = 0.0f;
         UIManager.ShowGameOver(result.ToString());
     }

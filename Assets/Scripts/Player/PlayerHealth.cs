@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
     private float currentHealth;
     public float CurrentHealth => currentHealth;
     private bool isDead = false;
+    public bool IsDead => isDead;
     private float invincibilityTimer = 0;
     private bool isInvincible = false;
     public bool IsInvincible => isInvincible;
