@@ -53,6 +53,26 @@ Unity와 C#으로 개발한 2D 보스 전투 프로젝트입니다.
 또한 `Physics2D.IgnoreCollision()`을 활용해 돌진 중에는 보스와 플레이어 사이의 물리 충돌을 무시하도록 했습니다. 대신 `Physics2D.CircleCast()`를 사용해 돌진 경로상의 플레이어를 별도로 탐지하고 피해를 적용하도록 구현했습니다.
 
 ## 스크린샷
+<table>
+  <tr>
+    <td align="center">
+      <b>Gameplay</b><br>
+      <img src="Screenshots/Gameplay.png" width="250">
+    </td>
+    <td align="center">
+      <b>ChargeAttack</b><br>
+      <img src="Screenshots/ChargeAttack.png" width="250">
+    </td>
+    <td align="center">
+      <b>Shockwave</b><br>
+      <img src="Screenshots/Shockwave.png" width="250">
+    </td>
+    <td align="center">
+      <b>Fansweep</b><br>
+      <img src="Screenshots/Fansweep.png" width="250">
+    </td>
+  </tr>
+</table>
 
 ## 플레이 영상
 https://youtu.be/QRKRiMi5_so
